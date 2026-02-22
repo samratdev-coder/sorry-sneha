@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Sneha Ji 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#ffdde1,#ee9ca7);
+    overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    color: rgba(255, 0, 85, 0.5);
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Falling Petals */
+.petal {
+    position: fixed;
+    font-size: 18px;
+    animation: fall 10s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity:1;}
+    100% { transform: translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+.container {
+    max-width: 720px;
+    background: white;
+    margin: 60px auto;
+    padding: 45px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+h1 {
+    color: #ff2f68;
+    font-size: 36px;
+}
+
+.main-heart {
+    font-size: 60px;
+    animation: beat 1s infinite;
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.8;
+}
+
+button {
+    background: #ff2f68;
+    border: none;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff003f;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+    margin-top: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 90%;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.gift {
+    font-size: 50px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes beat {
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+@keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+}
+
+for(let i=0;i<25;i++){
+    let p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌸";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/10/03/audio_7b1d14bc24.mp3">
+</audio>
+
+<div class="container">
+    <div class="main-heart">💖</div>
+    <h1>Sorry Sneha Ji</h1>
+
+    <p id="typing"></p>
+
+    <p>
+        Sneha Ji, aap bahut hi kind, caring aur wonderful insaan ho.  
+        Main dil se aapki respect karta hoon.  
+        Agar meri kisi baat ya behaviour se aapko bura laga ho,  
+        toh mujhe dil se maaf kar dijiye.
+    </p>
+
+    <p>
+        Mujhse galti ho gayi, par mera intention kabhi bhi  
+        aapko hurt karna nahi tha.  
+        Main apni galti samajh chuka hoon  
+        aur promise karta hoon ki dobara aisa nahi hoga.
+    </p>
+
+    <p style="color:#ff2f68;font-size:20px;">
+        🙏 Please mujhe maaf kar dijiye Sneha Ji 🙏
+    </p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+    <p>Tap gift for surprise apology</p>
+
+    <input type="text" id="customMsg" placeholder="Type your personal apology message...">
+    <br>
+    <button onclick="showMessage()">Send Apology 💌</button>
+
+    <p id="extra" class="hidden"></p>
+</div>
+
+<script>
+const text="Dear Sneha Ji, mujhe pata hai mujhse galti ho gayi aur maine aapko hurt kiya. Main dil se bahut zyada sorry hoon. Kripya mujhe maaf kar dijiye.";
+let i=0;
+function typingEffect(){
+ if(i<text.length){
+  document.getElementById("typing").innerHTML+=text.charAt(i);
+  i++;
+  setTimeout(typingEffect,40);
+ }
+}
+typingEffect();
+
+function showMessage(){
+ let msg=document.getElementById("customMsg").value;
+ document.getElementById("extra").innerHTML="💖 "+msg+" 💖";
+ document.getElementById("extra").style.display="block";
+ confetti();
+}
+
+function openGift(){
+ alert("Sneha Ji 💖 Aap mere liye bahut special ho. Please mujhe maaf kar dijiye 🥺🌷");
+ confetti();
+}
+
+function confetti(){
+ for(let i=0;i<60;i++){
+  let c=document.createElement("div");
+  c.innerHTML="🎉";
+  c.style.position="fixed";
+  c.style.left=Math.random()*100+"vw";
+  c.style.top="-10px";
+  c.style.fontSize="20px";
+  c.style.animation="fall 3s linear";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+ }
+}
+</script>
+
+</body>
+</html>
